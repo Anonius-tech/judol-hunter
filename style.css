@@ -196,3 +196,47 @@ summary{min-height:44px;padding-block:.55rem}
 .video-play .ui-icon{width:20px;height:20px;fill:currentColor}
 .video-trigger:is(:hover,:focus-visible) .video-play{scale:1.08}
 .video-media iframe{display:block;aspect-ratio:16/10}
+
+.home-hero{position:relative;isolation:isolate;overflow:hidden;padding:clamp(2.4rem,3.15vw,3.25rem) max(1.2rem,6.67vw) clamp(2.65rem,3.7vw,3.85rem);background:linear-gradient(145deg,#0a1833 0%,#143366 58%,#2054bf 100%)}
+.hero-content{position:relative;max-width:1424px;margin:auto}
+.hero-rings{position:absolute;z-index:-1;pointer-events:none;width:clamp(370px,32vw,555px);right:clamp(-125px,-3vw,-40px);top:50%;transform:translateY(-49%);stroke:#fff;stroke-opacity:.085;stroke-width:36}
+.home-hero h1{font-size:clamp(2rem,4vw,4.125rem);line-height:1.1;letter-spacing:-.032em;text-wrap:balance}
+.hero-lead{color:#e0eaff;font-size:clamp(1rem,1.55vw,1.55rem);margin-top:.85rem}
+#quick-report{max-width:1250px;margin-top:clamp(1.4rem,2.5vw,2.6rem)}
+.quick-bar{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:.8rem;padding:clamp(.8rem,1.2vw,1.25rem);border-radius:clamp(1rem,1.65vw,1.7rem);background:#fff;color:var(--ink)}
+.quick-bar :focus-visible{outline-color:var(--navy)}
+.quick-evidence{display:flex;align-items:center;gap:.9rem;padding-inline-start:clamp(.15rem,.8vw,.9rem);min-width:0}
+.quick-evidence>.ui-icon{width:24px;height:24px;color:#40516e}
+.home-hero #quick{flex:1 1 0;min-width:0;width:100%;min-height:50px;padding:.55rem .45rem;border:0;background:#fff;color:var(--ink)}
+#quick::placeholder{color:#40516e}
+#quick-attachment:empty{display:none}
+.quick-evidence.has-attachment{display:grid;grid-template-columns:auto minmax(0,1fr);gap:.45rem .9rem}
+.quick-evidence.has-attachment>#quick-attachment{grid-column:2;grid-row:1}
+.quick-evidence.has-attachment #quick{display:none}
+.quick-evidence.has-attachment.has-link #quick{display:block;grid-column:2;grid-row:2;min-height:44px;background:#f5f8fe}
+.quick-file{display:flex;align-items:center;gap:.65rem;max-width:375px;padding:.45rem;border-radius:15px;background:#e6eefe}
+.quick-file .icon-mark{margin:0;flex:none;background:#fff;border:1px solid #cad8f0;color:var(--blue)}
+.quick-file-text{flex:1;min-width:0;line-height:1.4}
+.quick-file-text strong{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:max(14px,1rem)}
+.quick-remove{flex:none;width:44px;height:44px;border:0;border-radius:8px;background:transparent;color:#40516e;font:700 1.4rem/1 'Plus Jakarta Sans',sans-serif;cursor:pointer}
+.quick-remove:hover{background:#d5e2fa}
+.quick-actions{display:flex;gap:clamp(.55rem,1.05vw,1.1rem)}
+.quick-actions .btn{display:inline-flex;align-items:center;justify-content:center;gap:.5em;min-height:clamp(48px,4vw,65px);width:auto;padding:.6rem clamp(.7rem,2.5vw,2.6rem);border-radius:clamp(.8rem,1vw,1.1rem);font:700 clamp(14px,1.25vw,1.25rem)/1.25 'Plus Jakarta Sans',sans-serif}
+.quick-actions .btn:hover{filter:brightness(.96)}
+#quick-hint{margin-top:clamp(1rem,1.45vw,1.5rem);font-size:max(14px,1rem);color:#e0eaff}
+#quick-status{color:#fff4d6;font-size:max(14px,.9rem);font-weight:600}
+#quick-status:not(:empty){margin-top:.4rem;overflow-wrap:anywhere}
+.quick-types{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:1.5rem}
+.quick-types button{display:inline-flex;align-items:center;justify-content:center;gap:.55rem;min-height:46px;padding:.45rem 1rem;border:2px solid transparent;border-radius:99px;background:#ffffff27;color:#fff;font:700 max(14px,1rem)/1.25 'Plus Jakarta Sans',sans-serif;cursor:pointer}
+.quick-types button:hover{background:#ffffff36}
+.quick-types button[aria-pressed=true]{background:#e6eefe;color:var(--navy);border-color:#fff}
+.pref-options .btn{display:inline-flex;align-items:center;gap:.5rem;font:600 max(14px,1rem)/1.4 'Plus Jakarta Sans',sans-serif}
+.pref-options .btn[aria-pressed=true]{background:var(--navy);color:#fff}
+.pref-options .btn[aria-pressed=false] .ui-icon{display:none}
+@media(max-width:760px){
+  .quick-bar{grid-template-columns:minmax(0,1fr)}
+  .quick-actions .btn{flex:1 1 0}
+  .quick-evidence{gap:.55rem}
+  .quick-types{gap:.55rem}
+  .quick-types button{padding-inline:.7rem}
+}

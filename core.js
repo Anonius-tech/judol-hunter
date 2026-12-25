@@ -21,17 +21,16 @@ export const stages=n=>`<ol class="tracking-steps" role="list" aria-label="Tahap
 
 export const views={}
 export const newsCard=n=>`<a class="card news" data-c="${n[4]}" href="${n[5]}" target="_blank" rel="noopener">${mark(({Kebijakan:'Landmark',Analisis:'ScanSearch',Daerah:'MapPin',Edukasi:'BookOpen'})[n[4]]||'Newspaper')}<h3>${n[0]}</h3><p>${n[1]}</p><small>${n[2]}, ${n[3]}</small></a>`
-const prefs=store.get('prefs',{size:'16px',hc:'',cb:''})
+export const prefs={size:'16px',hc:'',cb:'',...store.get('prefs',{})}
 const apply=()=>{document.documentElement.style.fontSize=prefs.size;document.body.className=`${prefs.hc} ${prefs.cb}`}
 const toast=m=>{const t=$('#toast');t.textContent=m;t.className='show';setTimeout(()=>t.className='',1800)}
 function count(){document.querySelectorAll('[data-n]').forEach(el=>{const{n,a,b}=el.dataset,s=performance.now(),dec=n.split('.')[1].length
 const f=t=>{const p=Math.max(0,Math.min((t-s)/900,1));el.textContent=a+(n*(1-(1-p)**3)).toFixed(dec).replace('.',',')+b;if(p<1)requestAnimationFrame(f)};requestAnimationFrame(f)})}
-function render(){const k=document.body.dataset.page
+export function render(){const k=document.body.dataset.page
 $('#app').innerHTML=`<div class="view">${views[k]()}</div>`
 $('nav').innerHTML='beranda lapor lacak edukasi berita bantuan tentang aksesibilitas'.split(' ').map(v=>`<a href="${file(v)}" class="${v==k?'on':''}">${v[0].toUpperCase()+v.slice(1)}</a>`).join('')
 document.querySelectorAll('.dock a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==file(k)));count();reveal()}
 export const acts={
-quick:()=>{Object.assign(draft,{step:1,url:$('#quick').value.trim()});sessionStorage.setItem('url',draft.url);location.href='lapor.html'},
 type:b=>{draft.type=b.dataset.v;document.querySelectorAll('.pick').forEach(p=>{p.classList.toggle('on',p==b);p.setAttribute('aria-pressed',p==b)});$('#err').textContent=''},
 back:()=>{draft.dir=-1;draft.step--;render()},
 go:b=>{draft.dir=-1;draft.step=+b.dataset.v;render()},
@@ -39,13 +38,20 @@ drop:b=>{URL.revokeObjectURL(draft.files.splice(+b.dataset.v,1)[0].src);$('#thum
 next:()=>{const d=draft,fail=m=>{$('#err').textContent=m;$('.right,.left').animate({translate:['0','-10px','10px','-6px','0']},350)}
 if(d.step==1&&!d.type)return fail('Pilih satu jenis dulu.')
 if(d.step==2){d.url=$('#url').value.trim()
-if(!d.url)return fail('Isian ini wajib.')
-if(d.type=='Situs web'&&!/^https?:\/\/\S+\.\S+/.test(d.url))return fail('Tautan belum lengkap. Contoh: https://contoh-situs.com')}
-if(d.step==3){const c=()=>Math.random().toString(36).slice(2,6).toUpperCase().padEnd(4,'X');d.ticket=`JH-${c()}-${c()}`;sessionStorage.removeItem('url');store.set('tickets',[...store.get('tickets',[]),d.ticket])}
+if(!d.url&&!d.files.length)return fail('Masukkan tautan, akun, atau nomor, atau lampirkan gambar.')
+if(d.type=='Situs web'&&d.url&&!/^https?:\/\/\S+\.\S+/.test(d.url))return fail('Tautan belum lengkap. Contoh: https://contoh-situs.com')}
+if(d.step==3){const c=()=>Math.random().toString(36).slice(2,6).toUpperCase().padEnd(4,'X');d.ticket=`JH-${c()}-${c()}`;sessionStorage.removeItem('url');store.set('tickets',[...store.get('tickets',[]),d.ticket]);d.files.forEach(f=>URL.revokeObjectURL(f.src));d.files=[]}
 d.dir=1;d.step++;render();scrollTo({top:0,behavior:'smooth'})},
 copy:()=>navigator.clipboard?.writeText(draft.ticket).then(()=>toast('Nomor disalin'),()=>toast('Gagal menyalin')),
 tab:b=>{const i=+b.dataset.v;$('#tab').innerHTML=`<div class="view">${grid([signs,[['Keuangan','Uang habis dan utang menumpuk.'],['Keluarga','Kepercayaan dan hubungan terganggu.'],['Data pribadi','Rekening dan identitas bisa disalahgunakan.']],[['Jangan coba-coba','Hindari mendaftar atau deposit.'],['Blokir dan lapor','Laporkan tautan yang kamu temui.'],['Ajak bicara','Ceritakan ke orang tepercaya.']]][i])}</div>`},
-set:b=>{prefs[b.dataset.k]=b.dataset.v;store.set('prefs',prefs);apply();toast('Pengaturan disimpan')}}
+set:b=>{
+  const {k,v}=b.dataset
+  prefs[k]=v
+  store.set('prefs',prefs)
+  apply()
+  b.closest('[role="group"]').querySelectorAll('[data-act="set"]').forEach(option=>option.setAttribute('aria-pressed',option===b))
+  toast('Pengaturan disimpan')
+}}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(b)acts[b.dataset.act](b)
 const open=!!e.target.closest('#menu')&&!$('nav').classList.contains('open');$('nav').classList.toggle('open',open);$('#menu').setAttribute('aria-expanded',open)})
 document.addEventListener('change',e=>{if(e.target.id=='anon')draft.anon=e.target.checked
