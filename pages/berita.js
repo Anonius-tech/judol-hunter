@@ -1,1 +1,4 @@
+import { newsCard, page, views } from '../core.js'
+import { news } from '../data/konten.js'
+
 views.berita=()=>page('Berita judi online','Buka kartu untuk membaca di sumber aslinya.',`<input id="cari" placeholder="Cari berita" aria-label="Cari berita"><div class="row">${['Semua',...new Set(news.map(n=>n[4]))].map((c,i)=>`<button class="btn alt ${i?'':'sel'}" data-act="cat" data-v="${c}">${c}</button>`).join('')}</div><br><div class="grid">${[...news].reverse().map(newsCard).join('')}</div>`)
