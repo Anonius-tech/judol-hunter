@@ -24,9 +24,9 @@ export const navigationMarkup=()=>`<button id="menu" type="button" aria-label="M
     <ul class="nav-tree" role="list">
       ${navigation.map(([key,label,symbol,children])=>children?`<li class="nav-branch">
         <button class="nav-top" type="button" aria-expanded="false" aria-controls="nav-${key}">${icon(symbol)} <span>${label}</span><span class="nav-chevron">${icon('ChevronDown')}</span></button>
-        <ul class="nav-panel" id="nav-${key}" role="list" hidden>
+        <div class="nav-panel" id="nav-${key}" inert><div class="nav-panel-clip"><ul class="nav-panel-list" role="list">
           ${children.map(([page,title,childSymbol,description])=>`<li><a class="nav-item" href="${pagePath(page)}" data-nav-page="${page}">${mark(childSymbol)}<span><strong>${title}</strong><small>${description}</small></span></a></li>`).join('')}
-        </ul>
+        </ul></div></div>
       </li>`:`<li><a class="nav-top" href="${pagePath(key)}" data-nav-page="${key}">${icon(symbol)} <span>${label}</span></a></li>`).join('')}
     </ul>
   </nav>`
@@ -34,22 +34,26 @@ export const navigationMarkup=()=>`<button id="menu" type="button" aria-label="M
 export function setupNavigation(header){
   const nav=header.querySelector('#site-nav')
   const menu=header.querySelector('#menu')
+  const mobileLayout=matchMedia('(max-width:980px)')
   let openButton=null
+  nav.inert=mobileLayout.matches
+
+  function setBranch(button,open){
+    const panel=header.querySelector(`#${button.getAttribute('aria-controls')}`)
+    button.setAttribute('aria-expanded',String(open))
+    panel.inert=!open
+    panel.classList.toggle('is-open',open)
+  }
 
   function toggleBranch(button){
-    if(openButton){
-      openButton.setAttribute('aria-expanded','false')
-      header.querySelector(`#${openButton.getAttribute('aria-controls')}`).hidden=true
-    }
+    if(openButton)setBranch(openButton,false)
     openButton=button
-    if(button){
-      button.setAttribute('aria-expanded','true')
-      header.querySelector(`#${button.getAttribute('aria-controls')}`).hidden=false
-    }
+    if(button)setBranch(button,true)
   }
 
   function toggleMobile(open){
     nav.classList.toggle('open',open)
+    nav.inert=mobileLayout.matches&&!open
     menu.setAttribute('aria-expanded',String(open))
     if(!open)toggleBranch(null)
   }
@@ -84,7 +88,7 @@ export function setupNavigation(header){
     }else return
     event.preventDefault()
   })
-  matchMedia('(max-width:980px)').addEventListener('change',()=>toggleMobile(false))
+  mobileLayout.addEventListener('change',()=>toggleMobile(false))
 
   return page=>{
     const current=page==='video'?'edukasi':page

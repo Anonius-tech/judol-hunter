@@ -5,15 +5,15 @@ body{font-family:'Plus Jakarta Sans',sans-serif;color:var(--ink);background:#F5F
 a{color:inherit;text-decoration:none}
 .site-header{position:sticky;top:0;z-index:7;display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.8rem 6vw;background:#f8fafd;backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
 .logo{font-weight:800;color:var(--navy)}
-.nav-tree,.nav-panel{list-style:none;padding:0}
+.nav-tree,.nav-panel-list{list-style:none;padding:0}
 .nav-tree{display:flex;align-items:center;gap:.3rem}
 .nav-branch{position:relative}
-.nav-top{display:flex;align-items:center;gap:.48rem;min-height:46px;padding:.55rem clamp(.45rem,1vw,1rem);border:0;border-radius:15px;background:transparent;color:var(--ink);font:600 max(14px,1rem)/1.35 'Plus Jakarta Sans',sans-serif;white-space:nowrap;cursor:pointer}
+.nav-top{display:flex;align-items:center;gap:.48rem;min-height:46px;padding:.55rem clamp(.45rem,1vw,1rem);border:0;border-radius:15px;background:transparent;color:var(--ink);font:600 max(14px,1rem)/1.35 'Plus Jakarta Sans',sans-serif;white-space:nowrap;cursor:pointer;transition:background-color .18s ease,color .18s ease}
 .nav-top:is(:hover,[aria-current],.is-current,[aria-expanded=true]){background:var(--soft);color:#1d54c7}
-.nav-chevron{display:grid;place-items:center;margin-inline-start:.05rem;font-size:.78em}
+.nav-chevron{display:grid;place-items:center;margin-inline-start:.05rem;font-size:.78em;transition:transform .22s cubic-bezier(.22,1,.36,1)}
 .nav-top[aria-expanded=true] .nav-chevron{transform:rotate(180deg)}
-.nav-panel{position:absolute;top:calc(100% + .7rem);right:0;width:min(360px,calc(100vw - 2.4rem));padding:.65rem;background:#fff;border:1px solid var(--line);border-radius:21px;box-shadow:0 20px 45px #0b15302b}
-.nav-panel[hidden]{display:none}
+.nav-panel{position:absolute;top:calc(100% + .7rem);right:0;width:min(360px,calc(100vw - 2.4rem));padding:.65rem;background:#fff;border:1px solid var(--line);border-radius:21px;box-shadow:0 20px 45px #0b15302b;opacity:0;visibility:hidden;transform:translateY(-6px) scale(.985);transform-origin:top right;transition:opacity .16s ease-in,transform .16s ease-in,visibility 0s linear .16s}
+.nav-panel.is-open{z-index:1;opacity:1;visibility:visible;transform:none;transition:opacity .2s ease-out,transform .24s cubic-bezier(.22,1,.36,1),visibility 0s}
 .nav-panel li+li{margin-top:.2rem}
 .nav-item{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:.7rem;min-height:60px;padding:.45rem .55rem;border-radius:13px;color:var(--ink)}
 .nav-item:is(:hover,[aria-current]){background:#f0f5fe}
@@ -59,12 +59,16 @@ body.mono{filter:grayscale(1)}
 @media(max-width:980px){
   #menu{display:grid;place-items:center}
   .site-header{padding-inline:1.2rem}
-  #site-nav{display:none;position:absolute;top:100%;left:0;right:0;background:#fff;padding:.65rem 1.2rem 1rem;max-height:calc(100dvh - 145px);overflow-y:auto;border-bottom:1px solid var(--line);box-shadow:0 20px 45px #0b15302b}
-  #site-nav.open{display:block}
+  #site-nav{position:absolute;top:100%;left:0;right:0;background:#fff;padding:.65rem 1.2rem 1rem;max-height:calc(100dvh - 145px);overflow-y:auto;border-bottom:1px solid var(--line);box-shadow:0 20px 45px #0b15302b;opacity:0;visibility:hidden;transform:translateY(-6px);transition:opacity .18s ease,transform .2s ease,visibility 0s linear .2s}
+  #site-nav.open{opacity:1;visibility:visible;transform:none;transition-delay:0s}
   .nav-tree{align-items:stretch;flex-direction:column}
   .nav-top{width:100%;text-align:left;padding-inline:.7rem}
   .nav-chevron{margin-inline-start:auto}
-  .nav-panel{position:static;width:auto;margin:.25rem 0 .35rem .85rem;padding:.2rem 0 .2rem .6rem;border:0;border-inline-start:2px solid var(--line);border-radius:0;box-shadow:none}
+  .nav-panel,.nav-panel.is-open{position:static;width:auto;margin-inline-start:.85rem;padding:0;border:0;border-radius:0;box-shadow:none;transform:none;display:grid;transition:grid-template-rows .22s cubic-bezier(.22,1,.36,1),opacity .18s ease,visibility 0s linear .22s}
+  .nav-panel{grid-template-rows:0fr}
+  .nav-panel.is-open{grid-template-rows:1fr;transition-delay:0s}
+  .nav-panel-clip{min-height:0;overflow:hidden}
+  .nav-panel-list{margin:.25rem 0 .35rem;padding:.25rem .25rem .25rem .6rem;border-inline-start:2px solid var(--line)}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 input{font-size:max(16px,1rem)}
