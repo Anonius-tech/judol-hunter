@@ -16,6 +16,10 @@ export default defineConfig(({ mode }) => {
   return {
     base: process.env.FIGMA_PUBLIC_URL ? `${process.env.FIGMA_PUBLIC_URL}/` : '/',
     build: {
+      rolldownOptions: {
+        input: ['index', 'lapor', 'lacak', 'edukasi', 'berita', 'bantuan', 'tentang', 'aksesibilitas', 'video']
+          .map(page => path.resolve(__dirname, `${page}.html`)),
+      },
       sourcemap: emitSourcemaps ? 'inline' : false,
       minify: !emitSourcemaps,
     },
