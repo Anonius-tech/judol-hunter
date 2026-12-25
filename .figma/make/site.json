@@ -1,1 +1,10 @@
-{}
+{
+  "description": "A public reporting app for tracking online gambling complaints, learning about the issue, and finding official support services with clear progress updates and guidance.",
+  "robots": {
+    "index": false
+  },
+  "accessibility": {
+    "addBypassLinks": false,
+    "ignoreReducedMotion": false
+  }
+}
