@@ -20,7 +20,23 @@ export const stages=n=>`<ol class="tracking-steps" role="list" aria-label="Tahap
 }).join('')}</ol>`
 
 export const views={}
-export const newsCard=n=>`<a class="card news" data-c="${n[4]}" href="${n[5]}" target="_blank" rel="noopener">${mark(({Kebijakan:'Landmark',Analisis:'ScanSearch',Daerah:'MapPin',Edukasi:'BookOpen'})[n[4]]||'Newspaper')}<h3>${n[0]}</h3><p>${n[1]}</p><small>${n[2]}, ${n[3]}</small></a>`
+const newsIcons={Kebijakan:'Landmark',Analisis:'ScanSearch',Daerah:'MapPin',Edukasi:'BookOpen'}
+export const newsCard=([title,summary,source,date,category,url,cover])=>{
+  const symbol=newsIcons[category]||'Newspaper'
+  return `<a class="card news" data-c="${category}" href="${url}" target="_blank" rel="noopener">
+    <div class="news-cover">
+      <span class="news-cover-fallback" aria-hidden="true">${icon(symbol)}</span>
+      ${cover?`<img src="${cover}" alt="" loading="lazy" decoding="async"><span class="news-image-label">Ilustrasi</span>`:''}
+    </div>
+    <div class="news-content">
+      <span class="news-category">${icon(symbol)} ${category}</span>
+      <h3>${title}</h3><p>${summary}</p><small>${source}, ${date}</small>
+    </div>
+  </a>`
+}
+document.addEventListener('error',event=>{
+  if(event.target.matches?.('.news-cover img'))event.target.hidden=true
+},true)
 export const prefs={size:'16px',hc:'',cb:'',...store.get('prefs',{})}
 const apply=()=>{document.documentElement.style.fontSize=prefs.size;document.body.className=`${prefs.hc} ${prefs.cb}`}
 const toast=m=>{const t=$('#toast');t.textContent=m;t.className='show';setTimeout(()=>t.className='',1800)}
@@ -65,6 +81,6 @@ export function reveal(){if(document.body.dataset.page=='lapor')return;document.
 addEventListener('DOMContentLoaded',()=>{apply();render()})
 export function sim(n){let x=100;const p=[];for(let i=0;i<=40;i++){p.push(`${i*10},${110-x}`);x*=Math.pow(.95,n/40)}return `<svg viewBox="0 0 400 115" style="max-height:200px"><polyline points="${p.join(' ')}" fill="none" stroke="#2563EB" stroke-width="3"/></svg><div class="axis"><span>Mulai</span><span>Putaran ke-${n}</span></div><p>Modal Rp100.000 diperkirakan tersisa <b>Rp${Math.round(x*1000).toLocaleString('id-ID')}</b>.</p><small>Ilustrasi: taruhan 100% saldo per putaran dengan rata-rata pengembalian 95%. Hasil nyata bervariasi.</small>`}
 let cat='Semua'
-function filter(){const q=$('#cari').value.toLowerCase();document.querySelectorAll('.news').forEach(c=>c.hidden=!(c.textContent.toLowerCase().includes(q)&&(cat=='Semua'||c.dataset.c==cat)))}
+function filter(){const q=$('#cari').value.toLowerCase();document.querySelectorAll('.news').forEach(c=>c.hidden=!(c.querySelector('.news-content').textContent.toLowerCase().includes(q)&&(cat=='Semua'||c.dataset.c==cat)))}
 acts.cat=b=>{cat=b.dataset.v;document.querySelectorAll('[data-act=cat]').forEach(x=>x.classList.toggle('sel',x==b));filter()}
 document.addEventListener('input',e=>{if(e.target.id=='cari')filter();if(e.target.id=='sim'){$('#nv').textContent=e.target.value;$('#out').innerHTML=sim(+e.target.value)}})

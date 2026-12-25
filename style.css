@@ -233,6 +233,17 @@ summary{min-height:44px;padding-block:.55rem}
 .pref-options .btn{display:inline-flex;align-items:center;gap:.5rem;font:600 max(14px,1rem)/1.4 'Plus Jakarta Sans',sans-serif}
 .pref-options .btn[aria-pressed=true]{background:var(--navy);color:#fff}
 .pref-options .btn[aria-pressed=false] .ui-icon{display:none}
+.news.card{display:flex;flex-direction:column;padding:0;min-width:0}
+.news.card[hidden]{display:none}
+.news-cover{position:relative;aspect-ratio:16/10;overflow:hidden;border-radius:17px 17px 0 0;background:var(--soft)}
+.news-cover-fallback{position:absolute;inset:0;display:grid;place-items:center;color:var(--navy);font-size:1.75rem}
+.news-cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.news-image-label{position:absolute;right:.5rem;bottom:.5rem;padding:.15rem .45rem;border-radius:6px;background:#0b1530;color:#fff;font-size:max(12px,.75rem);font-weight:600}
+.news-cover img[hidden]+.news-image-label{display:none}
+.news-content{display:flex;flex:1;flex-direction:column;gap:.4rem;padding:1rem;overflow-wrap:anywhere}
+.news-category{display:inline-flex;align-items:center;align-self:flex-start;gap:.35rem;padding:.2rem .55rem;border-radius:7px;background:var(--soft);color:var(--navy);font-size:max(14px,.875rem);font-weight:700}
+.news-content h3{line-height:1.35}
+.news-content small{margin-top:auto;padding-top:.3rem}
 @media(max-width:760px){
   .quick-bar{grid-template-columns:minmax(0,1fr)}
   .quick-actions .btn{flex:1 1 0}
