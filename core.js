@@ -1,14 +1,15 @@
 import { icon, mark } from './icons.js'
 import logo from './assets/logo.svg'
+import { navigationMarkup, pagePath, setupNavigation } from './navigation.js'
 
-const file=k=>k=='beranda'?'index.html':k+'.html'
 const pageIcons={beranda:'House',lapor:'Flag',lacak:'ScanSearch',edukasi:'BookOpen',berita:'Newspaper',bantuan:'HeartHandshake',tentang:'CircleHelp',aksesibilitas:'Accessibility',video:'Video'}
-document.body.innerHTML=`<header><a class="logo" href="index.html"><img src="${logo}" alt="">Judol Hunter</a><button id="menu" aria-label="Menu" aria-expanded="false" aria-controls="site-nav">${icon('Menu')}</button><nav id="site-nav"></nav></header><main id="app" tabindex="-1"></main><div id="toast" role="status"></div><footer><b>Judol Hunter</b><span>Lapor, lacak, dan kenali judi online</span></footer><div class="dock">${[['beranda','Beranda'],['lapor','Lapor'],['lacak','Lacak'],['edukasi','Edukasi']].map(([h,t])=>`<a href="${file(h)}">${icon(pageIcons[h])}${t}</a>`).join('')}</div>`
+document.body.innerHTML=`<header class="site-header"><a class="logo" href="index.html"><img src="${logo}" alt="">Judol Hunter</a>${navigationMarkup()}</header><main id="app" tabindex="-1"></main><div id="toast" role="status"></div><footer><b>Judol Hunter</b><span>Lapor, lacak, dan kenali judi online</span></footer><div class="dock">${[['beranda','Beranda'],['lapor','Lapor'],['lacak','Lacak'],['edukasi','Edukasi']].map(([h,t])=>`<a href="${pagePath(h)}">${icon(pageIcons[h])}${t}</a>`).join('')}</div>`
+const updateNavigation=setupNavigation(document.querySelector('.site-header'))
 export const $=s=>document.querySelector(s)
 export const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))
 export const store={get:(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}},set:(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}}}
 export const draft={step:1,dir:1,type:'',url:sessionStorage.getItem('url')||'',files:[],anon:true,ticket:''}
-const card=(t,d,h,symbol=pageIcons[h]||'FileText')=>{const content=`${mark(symbol)}<h3>${t}</h3><p>${d}</p>`;return h?`<a class="card" href="${file(h)}">${content}</a>`:`<div class="card">${content}</div>`}
+const card=(t,d,h,symbol=pageIcons[h]||'FileText')=>{const content=`${mark(symbol)}<h3>${t}</h3><p>${d}</p>`;return h?`<a class="card" href="${pagePath(h)}">${content}</a>`:`<div class="card">${content}</div>`}
 export const grid=a=>`<div class="grid">${a.map(x=>card(...x)).join('')}</div>`
 export const heading=(t,symbol,level=2)=>`<h${level} class="icon-heading">${icon(symbol)}<span>${t}</span></h${level}>`
 export const page=(t,s,b)=>`<div class="wrap">${heading(t,pageIcons[document.body.dataset.page],1)}<p>${s}</p><br>${b}</div>`
@@ -44,8 +45,8 @@ function count(){document.querySelectorAll('[data-n]').forEach(el=>{const{n,a,b}
 const f=t=>{const p=Math.max(0,Math.min((t-s)/900,1));el.textContent=a+(n*(1-(1-p)**3)).toFixed(dec).replace('.',',')+b;if(p<1)requestAnimationFrame(f)};requestAnimationFrame(f)})}
 export function render(){const k=document.body.dataset.page
 $('#app').innerHTML=`<div class="view">${views[k]()}</div>`
-$('nav').innerHTML='beranda lapor lacak edukasi berita bantuan tentang aksesibilitas'.split(' ').map(v=>`<a href="${file(v)}" class="${v==k?'on':''}">${v[0].toUpperCase()+v.slice(1)}</a>`).join('')
-document.querySelectorAll('.dock a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==file(k)));count();reveal()}
+updateNavigation(k)
+document.querySelectorAll('.dock a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==pagePath(k)));count();reveal()}
 export const acts={
 type:b=>{draft.type=b.dataset.v;document.querySelectorAll('.pick').forEach(p=>{p.classList.toggle('on',p==b);p.setAttribute('aria-pressed',p==b)});$('#err').textContent=''},
 back:()=>{draft.dir=-1;draft.step--;render()},
@@ -68,8 +69,7 @@ set:b=>{
   b.closest('[role="group"]').querySelectorAll('[data-act="set"]').forEach(option=>option.setAttribute('aria-pressed',option===b))
   toast('Pengaturan disimpan')
 }}
-document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(b)acts[b.dataset.act](b)
-const open=!!e.target.closest('#menu')&&!$('nav').classList.contains('open');$('nav').classList.toggle('open',open);$('#menu').setAttribute('aria-expanded',open)})
+document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(b)acts[b.dataset.act](b)})
 document.addEventListener('change',e=>{if(e.target.id=='anon')draft.anon=e.target.checked
 if(e.target.id=='file')addFiles(e.target.files)})
 export const thumbs=()=>draft.files.map((f,i)=>`<figure><img src="${f.src}" alt=""><figcaption>${esc(f.name)}</figcaption><button data-act="drop" data-v="${i}" aria-label="Hapus gambar">×</button></figure>`).join('')

@@ -2,8 +2,9 @@ import { createElement } from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
 import {
   Accessibility, Activity, ArrowUpRight, BadgeCheck, BookOpen, ChartNoAxesCombined,
-  Check, CircleHelp, ClipboardCheck, FileText, Flag, Globe, HandCoins, Headphones,
-  HeartHandshake, House, ImagePlus, Inbox, Landmark, Link, ListChecks, MapPin,
+  Check, ChevronDown, CircleHelp, ClipboardCheck, FileText, Flag, Globe, GraduationCap,
+  HandCoins, Headphones, HeartHandshake, House, ImagePlus, Inbox, Landmark, LayoutGrid,
+  LifeBuoy, Link, ListChecks, MapPin,
   Megaphone, Menu, MessageCircle, Newspaper, Phone, Play, ScanSearch, Send,
   Shield, ShieldAlert, ShieldCheck, Smartphone, Sparkles, TriangleAlert, Users,
   Video, Wallet,
@@ -11,8 +12,9 @@ import {
 
 const icons = {
   Accessibility, Activity, ArrowUpRight, BadgeCheck, BookOpen, ChartNoAxesCombined,
-  Check, CircleHelp, ClipboardCheck, FileText, Flag, Globe, HandCoins, Headphones,
-  HeartHandshake, House, ImagePlus, Inbox, Landmark, Link, ListChecks, MapPin,
+  Check, ChevronDown, CircleHelp, ClipboardCheck, FileText, Flag, Globe, GraduationCap,
+  HandCoins, Headphones, HeartHandshake, House, ImagePlus, Inbox, Landmark, LayoutGrid,
+  LifeBuoy, Link, ListChecks, MapPin,
   Megaphone, Menu, MessageCircle, Newspaper, Phone, Play, ScanSearch, Send,
   Shield, ShieldAlert, ShieldCheck, Smartphone, Sparkles, TriangleAlert, Users,
   Video, Wallet,
